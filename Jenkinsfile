@@ -13,7 +13,11 @@ pipeline {
 
         stage('Welcome') {
             steps {
+<<<<<<< HEAD
                 echo 'Welcomeeeeeee i managed to change to Tsionsssss Biru first CI/CD project'
+=======
+                echo 'Welcomeeeeeee noooooooooo to Tsionsssss Biru first CI/CD project'
+>>>>>>> b8950bda943ea9ab834c267e69de6d60896e9f73
             }
         }
 
