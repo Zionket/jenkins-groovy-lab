@@ -1,38 +1,61 @@
 
 pipeline {
-
     agent any
 
     stages {
 
         stage('Checkout') {
             steps {
-                echo 'Source code retrieved from GitHub'
+                echo 'Checking out source code from GitHub'
+                checkout scm
             }
         }
 
-        stage('Welcome') {
+        stage('Validate') {
             steps {
-                echo 'Welcome to 4thhhh  checkout day managed to change to Tsionsssss Biru first CI/CD project'
-            }
-        }
+                echo 'Checking application files'
 
-        stage('Build') {
-            steps {
-                echo 'Building application'
+                sh '''
+                    test -f index.html
+                    test -f style.css
+                    test -f script.js
+                '''
+
+                echo 'All application files are available'
             }
         }
 
         stage('Test') {
             steps {
-                echo 'Testing application'
+                echo 'Testing JavaScript syntax'
+
+                sh 'node --check script.js'
             }
         }
 
-        stage('Deploy') {
+        stage('Package') {
             steps {
-                echo 'Deploying application'
+                echo 'Packaging login application'
+
+                sh 'zip -r login-app.zip index.html style.css script.js'
             }
+        }
+
+        stage('Archive') {
+            steps {
+                archiveArtifacts artifacts: 'login-app.zip',
+                                 fingerprint: true
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Login application pipeline completed successfully!'
+        }
+
+        failure {
+            echo 'Pipeline failed. Please check the console output.'
         }
     }
 }
